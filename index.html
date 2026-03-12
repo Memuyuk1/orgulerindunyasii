@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Örgülerin Dünyası | El Yapımı Amigurumi & Tasarım</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Grand+Hotel&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+font-family:Poppins;
+background:#fffdfd;
+scroll-behavior:smooth;
+}
+
+.brand{
+font-family:'Grand Hotel',cursive;
+}
+
+.product-card{
+transition:.4s;
+}
+
+.product-card:hover{
+transform:translateY(-12px);
+box-shadow:0 25px 60px rgba(0,0,0,.1);
+}
+
+.active-filter{
+background:#ec4899!important;
+color:white!important;
+}
+
+.gardrops-bg{
+background:linear-gradient(135deg,#00d2ff,#3a7bd5);
+}
+
+video{
+object-fit:cover;
+width:100%;
+height:100%;
+}
+
+</style>
+
+</head>
+
+<body class="text-gray-800">
+
+<!-- NAVBAR -->
+
+<nav class="bg-white/95 backdrop-blur shadow-md p-4 sticky top-0 z-50 border-b border-pink-100">
+
+<div class="container mx-auto flex justify-between items-center">
+
+<div onclick="location.reload()" class="cursor-pointer">
+
+<h1 class="brand text-4xl text-pink-600">
+Örgülerin Dünyası
+</h1>
+
+<span class="text-[10px] tracking-[0.3em] uppercase text-gray-400">
+HANDMADE BY MF
+</span>
+
+</div>
+
+<div class="flex items-center gap-4">
+
+<input id="searchInput"
+onkeyup="searchProducts()"
+placeholder="Ürün ara..."
+class="hidden md:block px-4 py-2 border rounded-full text-sm outline-pink-500">
+
+<button onclick="checkAdminPassword()"
+class="text-xs text-gray-400 hover:text-pink-600 uppercase font-bold">
+
+Yönetim 🔒
+
+</button>
+
+<a href="https://www.instagram.com/orgulerin_dunyasi.mf"
+target="_blank"
+class="text-pink-600 font-semibold">
+
+Instagram
+
+</a>
+
+<a href="https://www.gardrops.com/orgulerdunyasimf-u-11807289"
+target="_blank"
+class="gardrops-bg text-white px-6 py-2 rounded-full text-sm font-bold shadow">
+
+Gardrops Mağaza
+
+</a>
+
+</div>
+
+</div>
+
+</nav>
+
+<!-- HERO -->
+
+<header class="relative h-[520px] flex items-center justify-center overflow-hidden">
+
+<div class="absolute inset-0">
+
+<video autoplay muted loop playsinline
+src="https://assets.mixkit.co/videos/preview/mixkit-close-up-of-someone-knitting-with-pink-yarn-23575-large.mp4">
+</video>
+
+<div class="absolute inset-0 bg-black/50"></div>
+
+</div>
+
+<div class="relative text-center text-white px-4">
+
+<span class="bg-pink-600 px-5 py-2 rounded-full text-xs tracking-[0.3em] uppercase font-bold">
+EL YAPIMI TASARIM
+</span>
+
+<h2 class="brand text-6xl mt-6 mb-4">
+Her İlmekte Bir Sevgi Hikayesi
+</h2>
+
+<p class="max-w-xl mx-auto text-gray-200">
+Amigurumi oyuncaklar, örgü çantalar ve özel tasarım ürünler
+</p>
+
+<a href="#koleksiyon"
+class="mt-8 inline-block bg-white text-pink-600 px-8 py-3 rounded-full font-bold shadow">
+
+Koleksiyonu Keşfet
+
+</a>
+
+</div>
+
+</header>
+
+<!-- KOLEKSİYON -->
+
+<section id="koleksiyon" class="container mx-auto px-4 py-20">
+
+<div class="text-center mb-12">
+
+<h3 class="text-3xl font-bold">
+Öne Çıkan Ürünler
+</h3>
+
+<div class="w-20 h-1 bg-pink-500 mx-auto mt-4"></div>
+
+</div>
+
+<div class="flex justify-center flex-wrap gap-3 mb-12">
+
+<button onclick="filterProducts('Hepsi',this)" class="filter active-filter px-6 py-2 rounded-full border">Hepsi</button>
+<button onclick="filterProducts('Amigurumi',this)" class="filter px-6 py-2 rounded-full border">Amigurumi</button>
+<button onclick="filterProducts('Çanta',this)" class="filter px-6 py-2 rounded-full border">Çanta</button>
+<button onclick="filterProducts('Aksesuar',this)" class="filter px-6 py-2 rounded-full border">Aksesuar</button>
+
+</div>
+
+<div id="productGrid"
+class="grid md:grid-cols-2 lg:grid-cols-4 gap-10"></div>
+
+</section>
+
+<!-- INSTAGRAM VİTRİN -->
+
+<section class="py-20 bg-pink-50">
+
+<div class="container mx-auto text-center">
+
+<h3 class="text-3xl font-bold mb-6">
+Instagram'da Biz
+</h3>
+
+<p class="text-gray-500 mb-10">
+Yeni ürünlerimizi Instagram'dan takip edebilirsiniz.
+</p>
+
+<iframe src="https://snapwidget.com/embed/1035220"
+class="w-full max-w-5xl mx-auto h-[420px] border-0">
+</iframe>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="bg-gray-950 text-white pt-16 pb-10 border-t-8 border-pink-600">
+
+<div class="container mx-auto px-4 grid md:grid-cols-3 gap-10">
+
+<div>
+
+<h4 class="font-bold mb-4">
+Örgülerin Dünyası
+</h4>
+
+<p class="text-gray-400 text-sm">
+El emeği ile hazırlanan amigurumi oyuncaklar, çantalar ve örgü tasarımlar.
+</p>
+
+</div>
+
+<div>
+
+<h4 class="font-bold mb-4">
+Sosyal Medya
+</h4>
+
+<a href="https://www.instagram.com/orgulerin_dunyasi.mf"
+target="_blank"
+class="text-pink-400 block mb-2">
+Instagram
+</a>
+
+<a href="https://www.gardrops.com/orgulerdunyasimf-u-11807289"
+target="_blank"
+class="text-blue-400">
+Gardrops
+</a>
+
+</div>
+
+<div>
+
+<h4 class="font-bold mb-4">
+Kurumsal
+</h4>
+
+<p class="text-gray-400 text-sm">
+Bu web sitesinde yer alan tüm görseller, tasarımlar ve içerikler
+Örgülerin Dünyası markasına aittir.
+</p>
+
+</div>
+
+</div>
+
+<div class="text-center text-gray-500 text-xs mt-10 border-t border-gray-800 pt-6">
+
+© 2026 ÖRGÜLERİN DÜNYASI  
+TÜM HAKLARI SAKLIDIR
+
+</div>
+
+</footer>
+
+<!-- ADMIN PANEL -->
+
+<div id="adminModal"
+class="fixed inset-0 bg-black/90 hidden items-center justify-center z-50">
+
+<div class="bg-white rounded-3xl p-10 max-w-md w-full">
+
+<h3 class="text-2xl font-bold mb-6 text-pink-600">
+Ürün Ekle
+</h3>
+
+<input id="pName" placeholder="Ürün adı"
+class="w-full p-3 border rounded mb-3">
+
+<select id="pCat" class="w-full p-3 border rounded mb-3">
+<option>Amigurumi</option>
+<option>Çanta</option>
+<option>Aksesuar</option>
+</select>
+
+<input id="pPrice" placeholder="Fiyat (₺)"
+class="w-full p-3 border rounded mb-3">
+
+<textarea id="pDesc" placeholder="Ürün açıklaması"
+class="w-full p-3 border rounded mb-3"></textarea>
+
+<input id="pImg" placeholder="Görsel URL"
+class="w-full p-3 border rounded mb-3">
+
+<input id="pLink" placeholder="Gardrops linki"
+class="w-full p-3 border rounded mb-4">
+
+<button onclick="addProduct()"
+class="bg-pink-600 text-white w-full py-3 rounded-xl font-bold">
+Ürünü Ekle
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+const ADMIN_PASSWORD="MF2026"
+
+let isAdminLoggedIn=false
+
+let products=JSON.parse(localStorage.getItem("products"))||[]
+
+function renderProducts(){
+
+const grid=document.getElementById("productGrid")
+
+grid.innerHTML=""
+
+products.forEach((p,i)=>{
+
+grid.innerHTML+=`
+
+<div class="product-card bg-white rounded-3xl border overflow-hidden">
+
+<img src="${p.img}" class="h-64 w-full object-cover">
+
+<div class="p-6 text-center">
+
+<h4 class="font-bold text-lg">${p.name}</h4>
+
+<p class="text-pink-600 font-bold">${p.price} ₺</p>
+
+<a href="${p.link}" target="_blank"
+class="gardrops-bg text-white px-6 py-2 rounded-full text-sm font-bold mt-3 inline-block">
+Gardrops'ta Gör
+</a>
+
+${isAdminLoggedIn ? `<button onclick="deleteProduct(${i})" class="block text-xs text-gray-400 mt-3 hover:text-red-500">Sil</button>` : ``}
+
+</div>
+
+</div>
+
+`
+
+})
+
+}
+
+function addProduct(){
+
+if(!isAdminLoggedIn){
+alert("Yönetici girişi gerekli")
+return
+}
+
+let name=pName.value
+let cat=pCat.value
+let price=pPrice.value
+let desc=pDesc.value
+let img=pImg.value
+let link=pLink.value
+
+products.push({name,cat,price,desc,img,link})
+
+localStorage.setItem("products",JSON.stringify(products))
+
+renderProducts()
+
+adminModal.style.display="none"
+
+}
+
+function deleteProduct(i){
+
+if(!isAdminLoggedIn){
+alert("Yetkisiz işlem")
+return
+}
+
+products.splice(i,1)
+
+localStorage.setItem("products",JSON.stringify(products))
+
+renderProducts()
+
+}
+
+function searchProducts(){
+
+let term=searchInput.value.toLowerCase()
+
+let filtered=products.filter(p=>p.name.toLowerCase().includes(term))
+
+const grid=document.getElementById("productGrid")
+
+grid.innerHTML=""
+
+filtered.forEach((p,i)=>{
+
+grid.innerHTML+=`
+
+<div class="product-card bg-white rounded-3xl border overflow-hidden">
+
+<img src="${p.img}" class="h-64 w-full object-cover">
+
+<div class="p-6 text-center">
+
+<h4 class="font-bold text-lg">${p.name}</h4>
+
+<p class="text-pink-600 font-bold">${p.price} ₺</p>
+
+<a href="${p.link}" target="_blank"
+class="gardrops-bg text-white px-6 py-2 rounded-full text-sm font-bold mt-3 inline-block">
+Gardrops'ta Gör
+</a>
+
+</div>
+
+</div>
+
+`
+
+})
+
+}
+
+function filterProducts(cat,btn){
+
+document.querySelectorAll(".filter").forEach(b=>{
+b.classList.remove("active-filter")
+})
+
+btn.classList.add("active-filter")
+
+renderProducts()
+
+}
+
+function checkAdminPassword(){
+
+let pass=prompt("Yönetici şifresi")
+
+if(pass===ADMIN_PASSWORD){
+
+isAdminLoggedIn=true
+
+adminModal.style.display="flex"
+
+renderProducts()
+
+alert("Yönetici girişi başarılı")
+
+}else{
+
+alert("Hatalı şifre")
+
+}
+
+}
+
+renderProducts()
+
+</script>
+
+</body>
+</html>
